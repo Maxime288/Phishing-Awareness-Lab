@@ -1,0 +1,617 @@
+
+<!DOCTYPE html>
+<html lang="fr">
+
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Portail de démonstration</title>
+
+<style>
+
+/* =========================
+   RESET
+========================= */
+
+* {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+}
+
+body {
+    min-height: 100vh;
+    font-family: "Segoe UI", Arial, sans-serif;
+    color: #292929;
+    overflow: hidden;
+    background: #f5f4f8;
+}
+
+/* =========================
+   BACKGROUND
+========================= */
+
+.background {
+    position: fixed;
+    inset: 0;
+    z-index: -2;
+    overflow: hidden;
+
+    background:
+        radial-gradient(
+            ellipse at 48% 45%,
+            #ffffff 0%,
+            #f7f5f9 43%,
+            #e9edf6 100%
+        );
+}
+
+.wave {
+    position: absolute;
+    pointer-events: none;
+    border-radius: 45%;
+}
+
+.wave-one {
+    width: 1200px;
+    height: 1100px;
+    top: -780px;
+    left: 500px;
+    border: 5px solid rgba(215, 228, 249, .45);
+    transform: rotate(-20deg);
+}
+
+.wave-two {
+    width: 1500px;
+    height: 850px;
+    top: 350px;
+    left: -450px;
+    border: 2px solid rgba(255,255,255,.85);
+    transform: rotate(17deg);
+}
+
+.wave-three {
+    width: 1200px;
+    height: 850px;
+    top: 370px;
+    right: -650px;
+    border: 2px solid rgba(255,255,255,.8);
+    transform: rotate(-20deg);
+}
+
+.wave-four {
+    width: 1300px;
+    height: 1000px;
+    top: -500px;
+    right: -400px;
+    border: 2px solid rgba(201, 225, 255, .6);
+    transform: rotate(-15deg);
+}
+
+.wave-five {
+    width: 950px;
+    height: 650px;
+    bottom: -450px;
+    left: -100px;
+    background: rgba(217, 240, 250, .30);
+    border: 2px solid rgba(255,255,255,.8);
+    transform: rotate(-35deg);
+}
+
+/* =========================
+   PARTICLES
+========================= */
+
+.particles {
+    position: absolute;
+    inset: 0;
+    pointer-events: none;
+}
+
+.particle {
+    position: absolute;
+    width: 2px;
+    height: 2px;
+    background: white;
+    border-radius: 50%;
+    box-shadow: 0 0 4px white;
+}
+
+/* =========================
+   MAIN
+========================= */
+
+main {
+    min-height: 100vh;
+
+    display: flex;
+    justify-content: center;
+    align-items: center;
+
+    padding: 20px 20px 75px;
+}
+
+/* =========================
+   LOGIN CARD
+========================= */
+
+.login-card {
+    width: 100%;
+    max-width: 460px;
+
+    padding: 32px 38px 29px;
+
+    background: #ffffff;
+
+    border: 1px solid #e0dfe3;
+    border-radius: 14px;
+
+    box-shadow:
+        0 10px 24px rgba(0,0,0,.13),
+        0 2px 5px rgba(0,0,0,.04);
+
+    text-align: center;
+}
+
+/* =========================
+   BRAND
+========================= */
+
+.brand {
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    gap: 8px;
+    margin-bottom: 27px;
+}
+
+.brand-symbol {
+    display: grid;
+    grid-template-columns: repeat(2, 13px);
+    grid-template-rows: repeat(2, 13px);
+    gap: 2px;
+}
+
+.brand-symbol span:nth-child(1) {
+    background: #e85c32;
+}
+
+.brand-symbol span:nth-child(2) {
+    background: #79b82a;
+}
+
+.brand-symbol span:nth-child(3) {
+    background: #159bd7;
+}
+
+.brand-symbol span:nth-child(4) {
+    background: #e7ae24;
+}
+
+.brand-name {
+    font-size: 21px;
+    font-weight: 600;
+    color: #707070;
+    letter-spacing: -.8px;
+}
+
+/* =========================
+   TITLE
+========================= */
+
+h1 {
+    font-size: 25px;
+    font-weight: 600;
+    margin-bottom: 10px;
+}
+
+.subtitle {
+    font-size: 15px;
+    color: #505050;
+    margin-bottom: 27px;
+}
+
+/* =========================
+   FORM
+========================= */
+
+.login-form {
+    width: 100%;
+    text-align: left;
+}
+
+/* =========================
+   FLOATING LABEL
+========================= */
+
+.input-container {
+    position: relative;
+    width: 100%;
+    margin-bottom: 13px;
+}
+
+.input-container input {
+    width: 100%;
+    height: 50px;
+
+    padding: 17px 14px 6px;
+
+    font-family: inherit;
+    font-size: 15px;
+
+    background: white;
+    color: #333;
+
+    border: 1px solid #c9c9c9;
+    border-radius: 5px;
+
+    outline: none;
+
+    transition:
+        border-color .2s ease,
+        border-bottom .2s ease;
+}
+
+/* Label au repos */
+
+.input-container label {
+    position: absolute;
+
+    left: 13px;
+    top: 50%;
+
+    transform: translateY(-50%);
+
+    padding: 0 4px;
+
+    font-size: 15px;
+    color: #666;
+
+    background: white;
+
+    pointer-events: none;
+
+    transition: all .2s ease;
+}
+
+/* Label flottant au focus ou si rempli */
+
+.input-container input:focus + label,
+.input-container input:not(:placeholder-shown) + label {
+    top: 0;
+
+    transform: translateY(-50%);
+
+    font-size: 12px;
+    color: #555;
+}
+
+/* Bordure active */
+
+.input-container input:focus {
+    border-color: #8c8c8c;
+    border-bottom: 2px solid #0067b8;
+}
+
+/* =========================
+   HELP LINK
+========================= */
+
+.help-link {
+    display: inline-block;
+
+    font-size: 14px;
+    font-weight: 600;
+
+    color: #0067b8;
+    text-decoration: none;
+
+    margin-bottom: 29px;
+}
+
+.help-link:hover {
+    text-decoration: underline;
+}
+
+/* =========================
+   BUTTON
+========================= */
+
+.next-button {
+    width: 100%;
+    height: 42px;
+
+    background: #126cba;
+    color: white;
+
+    border: none;
+    border-radius: 5px;
+
+    font-family: inherit;
+    font-size: 14px;
+    font-weight: 600;
+
+    cursor: pointer;
+
+    transition: background .2s;
+}
+
+.next-button:hover {
+    background: #075b9e;
+}
+
+.next-button:focus-visible {
+    outline: 3px solid #333;
+    outline-offset: 3px;
+}
+
+/* =========================
+   ACCOUNT
+========================= */
+
+.create-account {
+    margin-top: 30px;
+    font-size: 14px;
+    color: #505050;
+}
+
+.create-account a {
+    color: #0067b8;
+    font-weight: 600;
+    text-decoration: none;
+}
+
+.create-account a:hover {
+    text-decoration: underline;
+}
+
+/* =========================
+   FOOTER
+========================= */
+
+footer {
+    position: fixed;
+    bottom: 0;
+    left: 0;
+    width: 100%;
+
+    padding: 12px 15px 9px;
+
+    text-align: center;
+    color: #505050;
+}
+
+.footer-links {
+    display: flex;
+    justify-content: center;
+    flex-wrap: wrap;
+    gap: 28px;
+    margin-bottom: 7px;
+}
+
+.footer-links a {
+    font-size: 13px;
+    color: #505050;
+    text-decoration: none;
+}
+
+.footer-links a:hover {
+    text-decoration: underline;
+}
+
+.footer-info {
+    font-size: 12px;
+}
+
+.footer-info a {
+    color: #0067b8;
+    text-decoration: none;
+}
+
+/* =========================
+   RESPONSIVE
+========================= */
+
+@media (max-width: 600px) {
+
+    body {
+        overflow-y: auto;
+    }
+
+    main {
+        min-height: 100vh;
+        padding: 20px 12px 30px;
+    }
+
+    .login-card {
+        max-width: 100%;
+        padding: 30px 22px;
+        border-radius: 12px;
+    }
+
+    .brand {
+        margin-bottom: 25px;
+    }
+
+    h1 {
+        font-size: 24px;
+    }
+
+    footer {
+        position: relative;
+        background: #f7f6f9;
+        padding: 20px 10px;
+    }
+
+    .footer-links {
+        gap: 12px;
+    }
+}
+
+@media (max-height: 550px) {
+
+    body {
+        overflow-y: auto;
+    }
+
+    main {
+        padding-top: 20px;
+        padding-bottom: 30px;
+    }
+
+    footer {
+        position: relative;
+    }
+}
+
+</style>
+</head>
+
+<body>
+
+<!-- BACKGROUND -->
+
+<div class="background">
+
+    <div class="wave wave-one"></div>
+    <div class="wave wave-two"></div>
+    <div class="wave wave-three"></div>
+    <div class="wave wave-four"></div>
+    <div class="wave wave-five"></div>
+
+    <div class="particles" id="particles"></div>
+
+</div>
+
+<!-- MAIN -->
+
+<main>
+
+    <section class="login-card">
+
+        <!-- BRAND -->
+
+        <div class="brand">
+
+            <div class="brand-symbol">
+                <span></span>
+                <span></span>
+                <span></span>
+                <span></span>
+            </div>
+
+            <span class="brand-name">
+                Microsoft
+            </span>
+
+        </div>
+
+        <!-- TITLE -->
+
+        <h1>Se connecter</h1>
+
+        <p class="subtitle">
+            Utilisez votre compte Microsoft.
+        </p>
+
+        <!-- FORM -->
+
+        <form class="login-form" id="loginForm">
+
+            <!-- FLOATING LABEL -->
+
+            <div class="input-container">
+
+                <input
+                    type="text"
+                    name="demo"
+                    id="demo"
+                    placeholder=" "
+                    autocomplete="off"
+                    required
+                >
+
+                <label for="demo">
+                    Adresse e-mail ou numéro de téléphone
+                </label>
+
+            </div>
+
+            <!-- HELP -->
+
+            <a href="#" class="help-link">
+                Vous avez oublié votre nom d’utilisateur ?
+            </a>
+
+            <!-- BUTTON -->
+
+            <button type="submit" class="next-button">
+                Suivant
+            </button>
+
+        </form>
+
+        <!-- ACCOUNT -->
+
+        <p class="create-account">
+            Vous débutez avec Microsoft ?
+            <a href="#">Créer un compte</a>
+        </p>
+
+    </section>
+
+</main>
+
+<!-- FOOTER -->
+
+<footer>
+
+    <div class="footer-links">
+        <a href="#">Aide et commentaires</a>
+        <a href="#">Conditions d'utilisation</a>
+        <a href="#">Confidentialité et cookies</a>
+    </div>
+
+    <p class="footer-info">
+        Utilisez la navigation privée s’il ne s’agit pas de votre appareil.
+        <a href="#">Découvrir plus d’informations</a>
+    </p>
+
+</footer>
+
+<!-- JAVASCRIPT -->
+
+<script>
+
+// Création des particules décoratives
+
+const particles = document.getElementById("particles");
+
+for (let i = 0; i < 100; i++) {
+
+    const particle = document.createElement("span");
+
+    particle.className = "particle";
+
+    particle.style.left = Math.random() * 100 + "%";
+    particle.style.top = Math.random() * 100 + "%";
+
+    particles.appendChild(particle);
+
+}
+
+// Formulaire de démonstration
+
+document.getElementById("loginForm")
+.addEventListener("submit", function(event) {
+
+    event.preventDefault();
+
+    alert("Démonstration : aucune donnée n'a été envoyée.");
+
+});
+
+</script>
+
+</body>
+</html>
